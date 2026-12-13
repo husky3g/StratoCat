@@ -1,0 +1,8 @@
+User-agent: Mediapartners-Google
+Disallow:
+
+User-agent: Google-adstxt
+Allow: /ads.txt
+
+User-agent: *
+Allow: /

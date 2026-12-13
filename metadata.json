@@ -1,0 +1,6 @@
+{
+  "name": "StratoCat",
+  "description": "Jump as a customizable 3D cat from the meadow through clouds, storms, orbit, and cosmic nebulae with smooth tilt controls, power-ups, and online leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

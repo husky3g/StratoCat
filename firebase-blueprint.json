@@ -1,0 +1,173 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player progression storing coins, unlocked cat skins, accessories, world themes, and personal best altitude.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player's public nickname.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9 _\\-\\.]{1,32}$"
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Current unspent coin balance."
+        },
+        "bestAltitude": {
+          "type": "integer",
+          "description": "Highest altitude reached in meters."
+        },
+        "selectedSkinId": {
+          "type": "string",
+          "description": "Currently equipped cat skin ID.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "unlockedSkins": {
+          "type": "array",
+          "description": "List of unlocked cat skin IDs (max 32)."
+        },
+        "selectedAccessoryId": {
+          "type": "string",
+          "description": "Currently equipped cat accessory ID.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "unlockedAccessories": {
+          "type": "array",
+          "description": "List of unlocked cat accessory IDs (max 32)."
+        },
+        "selectedWorldId": {
+          "type": "string",
+          "description": "Currently active themed world ID.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "unlockedWorlds": {
+          "type": "array",
+          "description": "List of unlocked world theme IDs (max 16)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "coins",
+        "bestAltitude",
+        "selectedSkinId",
+        "unlockedSkins",
+        "selectedAccessoryId",
+        "unlockedAccessories",
+        "selectedWorldId",
+        "unlockedWorlds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public high-score record per player for the global online leaderboard (contains zero PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "description": "Sanitized display name shown on the leaderboard.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9 _\\-\\.]{1,32}$"
+        },
+        "altitude": {
+          "type": "integer",
+          "description": "Best altitude reached in meters."
+        },
+        "coinsCollected": {
+          "type": "integer",
+          "description": "Coins collected during the best run."
+        },
+        "skinId": {
+          "type": "string",
+          "description": "Cat skin ID used during the record run.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "zone": {
+          "type": "string",
+          "description": "Atmospheric zone reached during the record run.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9 _\\-]{1,32}$"
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Visibility gate for secure public list queries.",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of first entry creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest high-score update."
+        }
+      },
+      "required": [
+        "uid",
+        "playerName",
+        "altitude",
+        "coinsCollected",
+        "skinId",
+        "zone",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private player progression document keyed by Firebase Auth UID."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Global online leaderboard entry keyed by player UID."
+    }
+  }
+}
